@@ -22,18 +22,16 @@ const xor = (text, key, decrypt) => {
   let bytes;
   if (decrypt) {
     const clean = text.replace(/\s/g, "");
-    if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(clean)) {
-      throw new Error("This is not valid Base64. Paste the complete encrypted result.");
+    if (!/^(?:[0-9a-f]{2})+$/i.test(clean)) {
+      throw new Error("This is not valid hexadecimal. Paste the complete encrypted result as pairs of hex digits.");
     }
-    bytes = Uint8Array.from(atob(clean), c => c.charCodeAt(0));
+    bytes = Uint8Array.from(clean.match(/.{2}/g), pair => parseInt(pair, 16));
   } else {
     bytes = encoder.encode(text);
   }
   const output = bytes.map((b, i) => b ^ keyBytes[i % keyBytes.length]);
   if (!decrypt) {
-    let binary = "";
-    output.forEach(b => binary += String.fromCharCode(b));
-    return btoa(binary);
+    return Array.from(output, b => b.toString(16).padStart(2, "0")).join("");
   }
   try {
     return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(output);
@@ -57,8 +55,8 @@ const methods = {
   },
   xor: {
     name: "XOR Cipher", run: xor, label: "Secret key", hint: "Letters, numbers or symbols", mode: "text",
-    encrypt: "Your message and key become UTF-8 bytes. The bytes are combined with XOR and shown as Base64.",
-    decrypt: "Base64 is turned back into bytes and XORed with the same key. A wrong key cannot always be detected and may produce incorrect text.",
+    encrypt: "Your message and key become UTF-8 bytes. The bytes are combined with XOR and shown as hexadecimal.",
+    decrypt: "Hexadecimal is turned back into bytes and XORed with the same key. A wrong key cannot always be detected and may produce incorrect text.",
     check: k => k.trim() ? "" : "Enter a secret key."
   }
 };
