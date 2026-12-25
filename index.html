@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBERVAULT | Encryption & Decryption System</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<section id="welcome" aria-labelledby="welcomeTitle">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="hero">
+    <img class="hero-logo" src="logo.png" alt="NIA logo" width="640" height="355">
+    <h1 id="welcomeTitle">Welcome to NIA Encryption Tools</h1>
+    <p>Secure your messages. Explore the power of encryption.</p>
+    <button type="button" id="start" class="primary">Click to Start</button>
+    <span class="arrow" aria-hidden="true"></span>
+  </div>
+</section>
+
+<div id="app" inert>
+  <nav>
+    <img class="logo" src="logo.png" alt="NIA logo" width="640" height="355">
+    <div><strong>CYBERVAULT</strong><small>Encryption &amp; Decryption System</small></div>
+  </nav>
+
+  <main>
+    <header>
+      <h2 id="mainTitle" tabindex="-1">Protect Your Information</h2>
+      <p>Choose an encryption method and transform your message securely.</p>
+      <div class="switch" role="group" aria-label="Mode">
+        <span class="slider"></span>
+        <button type="button" data-mode="encrypt" aria-pressed="true">Encryption</button>
+        <button type="button" data-mode="decrypt" aria-pressed="false">Decryption</button>
+      </div>
+      <p id="status" role="status">Encryption Mode</p>
+    </header>
+
+    <div class="cards">
+      <button type="button" class="card" data-method="caesar" aria-pressed="false">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 22A23 23 0 1 0 55 34M53 10v13H40"/><text x="32" y="39">ABC</text></svg>
+        <b>Caesar Cipher</b><span>Transform letters by shifting them through the alphabet.</span><em>CLASSICAL ENCRYPTION</em>
+      </button>
+      <button type="button" class="card" data-method="vigenere" aria-pressed="false">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="24" r="11"/><path d="M29 24h29v10M48 24v8"/><text x="32" y="56">A B C</text></svg>
+        <b>Vigenère Cipher</b><span>Encrypt messages using a repeating secret keyword.</span><em>POLYALPHABETIC ENCRYPTION</em>
+      </button>
+      <button type="button" class="card" data-method="xor" aria-pressed="false">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="15">1010</text><circle cx="32" cy="32" r="11"/><path d="M32 21v22M21 32h22"/><text x="32" y="59">0110</text></svg>
+        <b>XOR Cipher</b><span>Transform data by combining binary values with a secret key.</span><em>BINARY ENCRYPTION</em>
+      </button>
+    </div>
+
+    <p id="hint">Select a cipher above to open its workspace.</p>
+
+    <section id="workspace" hidden aria-labelledby="methodName">
+      <h3 id="methodName"></h3>
+      <p id="explain"></p>
+      <form id="form" novalidate>
+        <label for="text" id="textLabel"></label>
+        <textarea id="text" rows="6" aria-describedby="textError"></textarea>
+        <div class="meta"><span id="textError" class="error" role="alert"></span><span id="count">0 characters</span></div>
+        <label for="key" id="keyLabel"></label>
+        <input id="key" type="text" autocomplete="off" spellcheck="false" aria-describedby="keyError">
+        <span id="keyError" class="error" role="alert"></span>
+        <div class="actions">
+          <button type="submit" id="run" class="primary"></button>
+          <button type="button" id="clear">Clear</button>
+          <button type="button" id="clearAll">Clear All</button>
+        </div>
+      </form>
+      <div id="resultBox">
+        <label for="result" id="resultLabel"></label>
+        <textarea id="result" rows="4" readonly placeholder="Your result will appear here."></textarea>
+        <div class="actions">
+          <button type="button" id="copy" disabled>Copy Result</button>
+          <span id="done" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <p class="notice"><b>Educational Use Only:</b> These encryption methods are designed for learning purposes and are not recommended for protecting sensitive information in real-world applications.</p>
+  </main>
+
+  <footer>
+    <strong>CYBERVAULT</strong>
+    <p>Built by NIA | Exploring the World of Encryption</p>
+    <small>© 2026 NIA. All rights reserved.</small>
+  </footer>
+</div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
